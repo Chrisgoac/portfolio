@@ -6,7 +6,7 @@ import { initTheme, setTheme, cycleTheme } from "./theme";
 import { projects } from "@/data/projects";
 import { es } from "@/i18n/es";
 import { en } from "@/i18n/en";
-import type { CommandResult, Line, Action, SectionId } from "./commands.types";
+import type { Line, Action, SectionId } from "./commands.types";
 import type { Dict, Lang } from "@/i18n/types";
 
 const dict: Record<Lang, Dict> = { es, en };

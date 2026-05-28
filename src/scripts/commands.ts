@@ -70,7 +70,7 @@ const handlers: Record<string, CommandHandler> = {
 
   theme: () => mixed([{ text: "theme: cycling…", tone: "phosphor" }], [{ type: "cycle-theme" }]),
 
-  lang: (args, ctx) => {
+  lang: (args) => {
     const next = args[0] === "en" ? "en" : args[0] === "es" ? "es" : null;
     if (!next) return text([{ text: "usage: lang es | lang en", tone: "error" }]);
     return mixed([{ text: `lang: ${next}`, tone: "phosphor" }], [{ type: "set-lang", lang: next }]);
