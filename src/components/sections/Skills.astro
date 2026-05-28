@@ -1,0 +1,58 @@
+---
+import { skills } from "@/data/skills";
+import { es } from "@/i18n/es";
+const t = es;
+const fillBar = (w: number, total = 22) => {
+  const filled = Math.round(w * total);
+  return "█".repeat(filled) + "░".repeat(total - filled);
+};
+---
+<section id="skills" class="py-12 scroll-mt-20">
+  <h2 class="font-mono text-xs phosphor-dim mb-6">
+    <span class="phosphor">$</span> skills --top
+  </h2>
+  <div class="font-mono text-sm space-y-3">
+    {skills.map((c) => (
+      <div class="grid grid-cols-[170px_1fr_auto] gap-3 items-center">
+        <span class="phosphor uppercase text-xs tracking-tight" data-label-es>{c.label.es}</span>
+        <span class="phosphor-dim hidden sm:inline" data-bar style={`--w:${Math.round(c.weight * 100)}%`}>
+          <span class="bar-fill inline-block">{fillBar(c.weight)}</span>
+        </span>
+        <span class="text-text-dim text-xs hidden md:inline">{c.items.slice(0, 4).join(" · ")}</span>
+      </div>
+    ))}
+  </div>
+  <p class="text-text-dim text-xs mt-4 font-mono"><span class="phosphor">›</span> <span data-i18n="skills.topHint">{t.skills.topHint}</span></p>
+
+  <div id="skills-all" class="hidden mt-8">
+    <h3 class="font-mono text-xs phosphor-dim mb-3"><span class="phosphor">$</span> skills --all</h3>
+    <div class="space-y-4 font-mono text-xs">
+      {skills.map((c) => (
+        <div>
+          <div class="phosphor uppercase mb-1">{c.label.es}</div>
+          <div class="flex flex-wrap gap-1.5">
+            {c.items.map((i) => <span class="border border-border rounded px-1.5 py-0.5 text-text-dim">{i}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bar-fill { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path 800ms ease-out; }
+  .bar-fill.visible { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .bar-fill { clip-path: inset(0 0 0 0); transition: none; } }
+</style>
+
+<script>
+  const bars = document.querySelectorAll<HTMLElement>(".bar-fill");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), i * 80);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach((b) => io.observe(b));
+</script>
