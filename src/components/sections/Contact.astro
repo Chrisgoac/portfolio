@@ -1,0 +1,26 @@
+---
+import { about } from "@/data/about";
+import { es } from "@/i18n/es";
+const t = es;
+---
+<section id="contact" class="py-12 scroll-mt-20">
+  <h2 class="font-mono text-xs phosphor-dim mb-6">
+    <span class="phosphor">$</span> contact
+  </h2>
+  <ul class="font-mono text-sm space-y-2">
+    <li><span class="phosphor">&gt;</span> <span class="phosphor-dim">preferred</span>  : email</li>
+    <li>
+      <span class="phosphor">&gt;</span> <span class="phosphor-dim">email     </span>  : <span id="email-text">{about.email}</span>
+      <button data-copy={about.email} class="ml-2 text-cyan hover:text-phosphor underline-offset-2 hover:underline">[<span data-i18n="contact.copy">{t.contact.copy}</span>]</button>
+    </li>
+    <li>
+      <span class="phosphor">&gt;</span> <span class="phosphor-dim">linkedin  </span>  : in/chrisgoac
+      <a href={about.linkedin} target="_blank" rel="noopener noreferrer" class="ml-2 text-cyan hover:text-phosphor">[open ↗]</a>
+    </li>
+    <li>
+      <span class="phosphor">&gt;</span> <span class="phosphor-dim">github    </span>  : github.com/chrisgoac
+      <a href={about.github} target="_blank" rel="noopener noreferrer" class="ml-2 text-cyan hover:text-phosphor">[open ↗]</a>
+    </li>
+    <li><span class="phosphor">&gt;</span> <span class="phosphor-dim">schedule  </span>  : <span data-i18n="contact.schedule">{t.contact.schedule}</span></li>
+  </ul>
+</section>
