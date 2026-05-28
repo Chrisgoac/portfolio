@@ -3,14 +3,12 @@ import { defineConfig } from 'astro/config';
 import partytown from '@astrojs/partytown'
 
 import robotsTxt from "astro-robots-txt"
-import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://chrisgoac.dev/',
 	integrations: [
-		robotsTxt(),
-		sitemap(),
+		robotsTxt({ sitemap: false }),
 		tailwind(),
 			partytown({
 				config: {
