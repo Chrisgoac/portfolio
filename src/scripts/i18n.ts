@@ -15,6 +15,7 @@ export function detectLang(): Lang {
 export function getLang(): Lang { return current; }
 
 export function setLang(lang: Lang): void {
+  if (current === lang && typeof document !== "undefined" && document.documentElement.lang === lang) return;
   current = lang;
   if (typeof document !== "undefined") document.documentElement.lang = lang;
   if (typeof localStorage !== "undefined") localStorage.setItem(KEY, lang);

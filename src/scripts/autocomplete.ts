@@ -1,7 +1,7 @@
+import { OPEN_TARGETS } from "./commands";
+
 export type CompleteCtx = { verbs: string[]; projectSlugs: string[] };
 export type CompleteResult = { replacement: string; suggestions: string[] };
-
-const OPEN_TARGETS = ["github", "linkedin", "cv"];
 
 function commonPrefix(strs: string[]): string {
   if (strs.length === 0) return "";

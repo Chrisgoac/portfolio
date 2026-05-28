@@ -10,7 +10,8 @@ export type Action =
   | { type: "set-lang"; lang: Lang }
   | { type: "set-theme"; theme: Theme }
   | { type: "copy"; text: string; toastKey: "copied" }
-  | { type: "render"; component: "skills-all" | "matrix" | "panic" | "help"; props?: Record<string, unknown> };
+  | { type: "cycle-theme" }
+  | { type: "render"; component: "skills-all" | "matrix" | "panic" | "help" | "project-detail"; props?: Record<string, unknown> };
 
 export type Line = { text: string; tone?: "default" | "phosphor" | "cyan" | "amber" | "magenta" | "error" | "dim" };
 

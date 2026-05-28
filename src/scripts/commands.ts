@@ -1,5 +1,5 @@
 import { tokenize } from "./parser";
-import type { CommandCtx, CommandHandler, CommandResult, Line, Action, Theme } from "./commands.types";
+import type { CommandCtx, CommandHandler, CommandResult, Line, Action } from "./commands.types";
 import { es } from "@/i18n/es";
 import { en } from "@/i18n/en";
 import { about } from "@/data/about";
@@ -11,8 +11,8 @@ const text = (lines: Line[]): CommandResult => ({ kind: "text", lines });
 const action = (...actions: Action[]): CommandResult => ({ kind: "action", actions });
 const mixed = (lines: Line[], actions: Action[]): CommandResult => ({ kind: "mixed", lines, actions });
 
-const THEME_CYCLE: Theme[] = ["phosphor", "amber", "ice"];
-let themeIndex = 0;
+export const OPEN_TARGETS = ["github", "linkedin", "cv"] as const;
+export type OpenTarget = typeof OPEN_TARGETS[number];
 
 const handlers: Record<string, CommandHandler> = {
   help: (_a, ctx) => {
@@ -49,7 +49,7 @@ const handlers: Record<string, CommandHandler> = {
   cat: (args) => {
     if (args[0] === "about.md") return action({ type: "scroll", target: "about" });
     const m = /^projects\/(.+)$/.exec(args[0] ?? "");
-    if (m) return mixed([], [{ type: "scroll", target: "projects" }, { type: "render", component: "skills-all", props: { project: m[1] } }]);
+    if (m) return mixed([], [{ type: "scroll", target: "projects" }, { type: "render", component: "project-detail", props: { project: m[1] } }]);
     return text([{ text: `cat: ${args.join(" ")}: no such file`, tone: "error" }]);
   },
 
@@ -68,11 +68,7 @@ const handlers: Record<string, CommandHandler> = {
   date:    () => text([{ text: new Date().toString() }]),
   echo:    (args) => text([{ text: args.join(" ") }]),
 
-  theme: (_a, ctx) => {
-    themeIndex = (themeIndex + 1) % THEME_CYCLE.length;
-    const theme = THEME_CYCLE[themeIndex];
-    return mixed([{ text: `theme: ${theme}`, tone: "phosphor" }], [{ type: "set-theme", theme }]);
-  },
+  theme: () => mixed([{ text: "theme: cycling…", tone: "phosphor" }], [{ type: "cycle-theme" }]),
 
   lang: (args, ctx) => {
     const next = args[0] === "en" ? "en" : args[0] === "es" ? "es" : null;

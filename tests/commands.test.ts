@@ -40,10 +40,17 @@ describe("runCommand", () => {
     expect(r.actions[0]).toMatchObject({ type: "open-url" });
   });
 
-  it("theme emits set-theme cycling", () => {
+  it("theme emits cycle-theme action", () => {
     const r = runCommand("theme", ctx);
     if (r.kind !== "mixed") throw new Error("expected mixed");
-    expect(r.actions[0].type).toBe("set-theme");
+    expect(r.actions[0]).toEqual({ type: "cycle-theme" });
+  });
+
+  it("cat projects/<slug> emits scroll + render project-detail", () => {
+    const r = runCommand("cat projects/yielddb", ctx);
+    if (r.kind !== "mixed") throw new Error("expected mixed");
+    expect(r.actions).toContainEqual({ type: "scroll", target: "projects" });
+    expect(r.actions).toContainEqual({ type: "render", component: "project-detail", props: { project: "yielddb" } });
   });
 
   it("lang en emits set-lang en", () => {
