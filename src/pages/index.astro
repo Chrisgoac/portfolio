@@ -1,7 +1,28 @@
 ---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Experience from "@/components/sections/Experience.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Skills from "@/components/sections/Skills.astro";
+import About from "@/components/sections/About.astro";
+import Contact from "@/components/sections/Contact.astro";
+import Toast from "@/components/primitives/Toast.astro";
+import CommandPalette from "@/components/terminal/CommandPalette.astro";
+import { es } from "@/i18n/es";
+const t = es;
 ---
-<!doctype html>
-<html lang="es">
-<head><meta charset="utf-8"/><title>WIP</title></head>
-<body>rebuilding…</body>
-</html>
+<Layout title={t.meta.title} description={t.meta.description}>
+  <Hero />
+  <Experience />
+  <Projects />
+  <Skills />
+  <About />
+  <Contact />
+  <CommandPalette />
+  <Toast />
+</Layout>
+
+<script>
+  import { bootHost } from "@/scripts/host";
+  bootHost();
+</script>
