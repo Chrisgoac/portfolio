@@ -1,119 +1,46 @@
 ---
-import { ViewTransitions } from "astro:transitions"
+import "@/styles/globals.css";
+import { ViewTransitions } from "astro:transitions";
+import Topbar from "@/components/terminal/Topbar.astro";
+import Scanlines from "@/components/effects/Scanlines.astro";
+import NoiseOverlay from "@/components/effects/NoiseOverlay.astro";
 
-interface Props {
-  title: string
-  description: string
-}
-
-const { description, title } = Astro.props
+interface Props { title: string; description: string; lang?: "es" | "en"; }
+const { title, description, lang = "es" } = Astro.props;
 ---
-
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/JetBrainsMono.woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
-    
     <ViewTransitions />
-
-    <!-- Google tag (gtag.js) -->
     <script type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-HKX2CCEFFL"></script>
-    <script type="text/partytown">
+    <script type="text/partytown" define:vars={{}}>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-HKX2CCEFFL');
     </script>
   </head>
-
-  <body class="relative text-white">
-    <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
-    </div>
-    <slot />
-    <style is:global>
-      :root {
-        color-scheme: light dark;
-      }
-
-      html {
-        font-family: "Onest Variable", system-ui, sans-serif;
-        scroll-behavior: smooth;
-      }
-
-      body {
-        color: rgba(17, 17, 17, 0.9);
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        overscroll-behavior: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
-      }
-
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
-      }
-
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
-    </style>
+  <body class="bg-bg text-text antialiased min-h-screen">
+    <a href="#main" class="skip-link">skip to content</a>
+    <NoiseOverlay />
+    <Scanlines />
+    <div class="vignette"></div>
+    <Topbar />
+    <main id="main" class="px-4 md:px-8 max-w-5xl mx-auto">
+      <slot />
+    </main>
+    <footer class="px-4 md:px-8 max-w-5xl mx-auto py-12 text-text-dim text-sm border-t border-border mt-24">
+      <span data-i18n="footer.line"></span>
+    </footer>
   </body>
 </html>
