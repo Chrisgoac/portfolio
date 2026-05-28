@@ -31,6 +31,9 @@ const t = es;
 
   <div class="mt-8 max-w-3xl">
     <Prompt />
+    <p class="md:hidden text-text-dim text-xs font-mono mt-2" id="prompt-hint">
+      <span class="phosphor">›</span> <span data-i18n="hero.promptHint">{t.hero.promptHint}</span>
+    </p>
   </div>
 
   <div id="output" aria-live="polite" class="mt-4 font-mono text-sm space-y-1 max-w-3xl"></div>
@@ -39,4 +42,10 @@ const t = es;
 <script>
   const dateEl = document.getElementById("last-login-date");
   if (dateEl) dateEl.textContent = " " + new Date().toISOString().slice(0, 10) + " ";
+
+  const hint = document.getElementById("prompt-hint");
+  const input = document.getElementById("prompt-input");
+  if (hint && input) {
+    input.addEventListener("focus", () => { hint.style.display = "none"; }, { once: true });
+  }
 </script>

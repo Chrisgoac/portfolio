@@ -13,7 +13,7 @@ const monthFmt = (m: number) => String(m).padStart(2, "0");
       const start = `${monthFmt(e.startMonth)}/${e.startYear}`;
       const end = e.ongoing ? "" : (e.endYear ? `${monthFmt(e.endMonth!)}/${e.endYear}` : "");
       return (
-        <li class="relative grid md:grid-cols-[140px_1fr] gap-3 md:gap-6 pb-8 pl-6 md:pl-0 border-l border-border md:border-0">
+        <li class="relative grid md:grid-cols-[140px_1fr] gap-3 md:gap-6 pb-8 pl-6 md:pl-0">
           <span class="absolute md:static -left-[5px] top-1 md:top-0 size-2.5 rounded-full bg-phosphor shadow-[0_0_8px_var(--phosphor)]"></span>
           <div class="text-text-dim text-xs md:text-sm">
             <div>{start}</div>

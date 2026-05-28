@@ -13,6 +13,13 @@ const dict: Record<Lang, Dict> = { es, en };
 
 function $(sel: string) { return document.querySelector(sel) as HTMLElement | null; }
 
+function prefersReducedMotion(): boolean {
+  return typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function smoothBehavior(): ScrollBehavior {
+  return prefersReducedMotion() ? "auto" : "smooth";
+}
+
 function applyTranslations(lang: Lang) {
   const d = dict[lang];
   document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
@@ -44,7 +51,7 @@ function appendOutput(lines: Line[], echoed?: string) {
     div.textContent = line.text;
     out.appendChild(div);
   }
-  out.scrollIntoView({ behavior: "smooth", block: "end" });
+  out.scrollIntoView({ behavior: smoothBehavior(), block: "end" });
 }
 
 function toneClass(tone?: Line["tone"]) {
@@ -67,10 +74,20 @@ function clearOutput() { const out = $("#output"); if (out) out.innerHTML = ""; 
 
 function scrollTo(id: SectionId) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (el) el.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
 }
 
 function runMatrix() {
+  if (prefersReducedMotion()) {
+    const out = $("#output");
+    if (out) {
+      const d = document.createElement("div");
+      d.className = "phosphor-dim";
+      d.textContent = "matrix: skipped (reduced motion)";
+      out.appendChild(d);
+    }
+    return;
+  }
   const overlay = document.createElement("div");
   overlay.className = "fixed inset-0 z-[60] bg-bg/80";
   overlay.innerHTML = `<canvas id="matrix-canvas" class="w-full h-full"></canvas>`;
@@ -141,7 +158,7 @@ async function dispatch(actions: Action[]) {
         if (slug) {
           const card = document.getElementById(`project-${slug}`);
           if (card) {
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.scrollIntoView({ behavior: smoothBehavior(), block: "center" });
             card.classList.add("ring-2", "ring-phosphor");
             setTimeout(() => card.classList.remove("ring-2", "ring-phosphor"), 1400);
           }
@@ -231,16 +248,50 @@ function openPalette() {
   const input = document.getElementById("palette-input") as HTMLInputElement | null;
   const list  = document.getElementById("palette-list");
   if (!input || !list) return;
+
+  let items: string[] = [];
+  let selected = 0;
+
+  const highlight = () => {
+    const btns = list.querySelectorAll<HTMLButtonElement>("button");
+    btns.forEach((b, i) => b.classList.toggle("bg-bg-elevated", i === selected));
+    btns[selected]?.scrollIntoView({ block: "nearest" });
+  };
+
   const render = () => {
     const q = input.value.trim().toLowerCase();
-    const items = listVerbs().filter((v) => v.includes(q));
-    list.innerHTML = items.map((v) => `<li><button class="w-full text-left px-3 py-1.5 hover:bg-bg/60 text-cyan font-mono">${v}</button></li>`).join("");
-    list.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { dlg.close(); run(b.textContent!); }));
+    items = listVerbs().filter((v) => v.includes(q));
+    list.innerHTML = items.map((v) => `<li><button type="button" class="w-full text-left px-3 py-1.5 hover:bg-bg-elevated text-cyan font-mono">${v}</button></li>`).join("");
+    list.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
+      b.addEventListener("click", () => { dlg.close(); run(items[i]); });
+      b.addEventListener("mouseenter", () => { selected = i; highlight(); });
+    });
+    selected = 0;
+    highlight();
   };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowDown") { selected = Math.min(items.length - 1, selected + 1); highlight(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { selected = Math.max(0, selected - 1); highlight(); e.preventDefault(); }
+    else if (e.key === "Enter") {
+      if (items[selected]) { dlg.close(); run(items[selected]); }
+      e.preventDefault();
+    }
+  };
+
+  const onBackdropClick = (e: MouseEvent) => { if (e.target === dlg) dlg.close(); };
+  const cleanup = () => {
+    input.removeEventListener("keydown", onKey);
+    dlg.removeEventListener("click", onBackdropClick);
+    dlg.removeEventListener("close", cleanup);
+  };
+
   input.value = ""; render();
   input.oninput = render;
   input.focus();
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }, { once: true });
+  input.addEventListener("keydown", onKey);
+  dlg.addEventListener("click", onBackdropClick);
+  dlg.addEventListener("close", cleanup, { once: true });
 }
 
 export function bootHost() {
