@@ -14,7 +14,9 @@ const fillBar = (w: number, total = 22) => {
   <div class="font-mono text-sm space-y-3">
     {skills.map((c) => (
       <div class="grid grid-cols-[170px_1fr_auto] gap-3 items-center">
-        <span class="phosphor uppercase text-xs tracking-tight" data-label-es>{c.label.es}</span>
+        <span class="phosphor uppercase text-xs tracking-tight">
+          <span data-label-es>{c.label.es}</span><span data-label-en class="hidden">{c.label.en}</span>
+        </span>
         <span class="phosphor-dim hidden sm:inline" data-bar style={`--w:${Math.round(c.weight * 100)}%`}>
           <span class="bar-fill inline-block">{fillBar(c.weight)}</span>
         </span>
@@ -29,7 +31,9 @@ const fillBar = (w: number, total = 22) => {
     <div class="space-y-4 font-mono text-xs">
       {skills.map((c) => (
         <div>
-          <div class="phosphor uppercase mb-1">{c.label.es}</div>
+          <div class="phosphor uppercase mb-1">
+            <span data-label-es>{c.label.es}</span><span data-label-en class="hidden">{c.label.en}</span>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             {c.items.map((i) => <span class="border border-border rounded px-1.5 py-0.5 text-text-dim">{i}</span>)}
           </div>

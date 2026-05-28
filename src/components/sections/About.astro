@@ -10,15 +10,15 @@ const t = es;
   <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start">
     <pre class="font-mono text-sm leading-relaxed text-text whitespace-pre-wrap">
 ─── about.md ───────────────────────────────────────────────
-  <span class="phosphor-dim" data-key>{t.about.nameKey}</span>        : {about.name}
-  <span class="phosphor-dim" data-key>{t.about.locationKey}</span>    : {about.location}
-  <span class="phosphor-dim" data-key>{t.about.pronounsKey}</span>    : {about.pronouns}
-  <span class="phosphor-dim" data-key>{t.about.roleKey}</span>        : <span data-role-es>{about.role.es}</span><span data-role-en class="hidden">{about.role.en}</span>
-  <span class="phosphor-dim" data-key>{t.about.formacionKey}</span>   : <span data-edu-es>{about.education.es}</span><span data-edu-en class="hidden">{about.education.en}</span>
-  <span class="phosphor-dim" data-key>{t.about.awardsKey}</span>      : <span data-aw-es>· {about.awards[0].es}{"\n                · " + about.awards[1].es}</span><span data-aw-en class="hidden">· {about.awards[0].en}{"\n                · " + about.awards[1].en}</span>
-  <span class="phosphor-dim" data-key>{t.about.certsKey}</span>: {about.certs.map((c) => `· ${c.name} (${c.issuer})`).join("\n                ")}
-  <span class="phosphor-dim" data-key>{t.about.languagesKey}</span>   : {about.languages.map((l) => `${l.label.es} (${l.level.es})`).join(" · ")}
-  <span class="phosphor-dim" data-key>{t.about.vibesKey}</span>       : <span data-vib-es>{about.vibes.es}</span><span data-vib-en class="hidden">{about.vibes.en}</span>
+  <span class="phosphor-dim" data-i18n="about.nameKey">{t.about.nameKey}</span>        : {about.name}
+  <span class="phosphor-dim" data-i18n="about.locationKey">{t.about.locationKey}</span>    : {about.location}
+  <span class="phosphor-dim" data-i18n="about.pronounsKey">{t.about.pronounsKey}</span>    : {about.pronouns}
+  <span class="phosphor-dim" data-i18n="about.roleKey">{t.about.roleKey}</span>        : <span data-role-es>{about.role.es}</span><span data-role-en class="hidden">{about.role.en}</span>
+  <span class="phosphor-dim" data-i18n="about.formacionKey">{t.about.formacionKey}</span>   : <span data-edu-es>{about.education.es}</span><span data-edu-en class="hidden">{about.education.en}</span>
+  <span class="phosphor-dim" data-i18n="about.awardsKey">{t.about.awardsKey}</span>      : <span data-aw-es>· {about.awards[0].es}{"\n                · " + about.awards[1].es}</span><span data-aw-en class="hidden">· {about.awards[0].en}{"\n                · " + about.awards[1].en}</span>
+  <span class="phosphor-dim" data-i18n="about.certsKey">{t.about.certsKey}</span>: {about.certs.map((c) => `· ${c.name} (${c.issuer})`).join("\n                ")}
+  <span class="phosphor-dim" data-i18n="about.languagesKey">{t.about.languagesKey}</span>   : <span data-lang-es>{about.languages.map((l) => `${l.label.es} (${l.level.es})`).join(" · ")}</span><span data-lang-en class="hidden">{about.languages.map((l) => `${l.label.en} (${l.level.en})`).join(" · ")}</span>
+  <span class="phosphor-dim" data-i18n="about.vibesKey">{t.about.vibesKey}</span>       : <span data-vib-es>{about.vibes.es}</span><span data-vib-en class="hidden">{about.vibes.en}</span>
 ─────────────────────────────────────────────────────────────
     </pre>
     <figure class="shrink-0">

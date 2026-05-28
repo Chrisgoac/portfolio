@@ -20,10 +20,12 @@ function applyTranslations(lang: Lang) {
     const v = key.split(".").reduce<unknown>((acc, k) => (acc as Record<string, unknown>)?.[k], d as unknown);
     if (typeof v === "string") el.textContent = v;
   });
-  document.querySelectorAll<HTMLElement>("[data-bullet-es], [data-desc-es], [data-role-es], [data-edu-es], [data-aw-es], [data-vib-es]").forEach((el) => {
+  const esSelectors = ["[data-bullet-es]", "[data-desc-es]", "[data-role-es]", "[data-edu-es]", "[data-aw-es]", "[data-vib-es]", "[data-title-es]", "[data-emp-es]", "[data-label-es]", "[data-lang-es]"];
+  const enSelectors = ["[data-bullet-en]", "[data-desc-en]", "[data-role-en]", "[data-edu-en]", "[data-aw-en]", "[data-vib-en]", "[data-title-en]", "[data-emp-en]", "[data-label-en]", "[data-lang-en]"];
+  document.querySelectorAll<HTMLElement>(esSelectors.join(",")).forEach((el) => {
     el.classList.toggle("hidden", lang !== "es");
   });
-  document.querySelectorAll<HTMLElement>("[data-bullet-en], [data-desc-en], [data-role-en], [data-edu-en], [data-aw-en], [data-vib-en]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>(enSelectors.join(",")).forEach((el) => {
     el.classList.toggle("hidden", lang !== "en");
   });
 }
@@ -98,7 +100,12 @@ function runPanic() {
   overlay.className = "fixed inset-0 z-[60] bg-error text-bg p-6 font-mono text-xs whitespace-pre-wrap";
   overlay.textContent = `*** KERNEL PANIC ***\nrm -rf /\nunmount: read-only filesystem\nstack trace:\n  at sudo (you didn't think this through)\n  at portfolio.entrypoint\n  at human:1:1\n\n[press any key]`;
   document.body.appendChild(overlay);
+  let dismissed = false;
+  let timer: number | undefined;
   const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (timer !== undefined) window.clearTimeout(timer);
     overlay.remove();
     const out = $("#output");
     if (out) {
@@ -111,7 +118,7 @@ function runPanic() {
     document.removeEventListener("pointerdown", dismiss);
   };
   setTimeout(() => { document.addEventListener("keydown", dismiss, { once: true }); document.addEventListener("pointerdown", dismiss, { once: true }); }, 200);
-  setTimeout(dismiss, 1800);
+  timer = window.setTimeout(dismiss, 1800);
 }
 
 async function dispatch(actions: Action[]) {
