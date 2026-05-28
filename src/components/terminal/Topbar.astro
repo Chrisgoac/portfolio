@@ -1,0 +1,28 @@
+---
+import { es } from "@/i18n/es";
+const t = es; // SSR default; updated client-side
+---
+<header
+  id="topbar"
+  class="sticky top-0 z-30 flex items-center justify-between px-4 md:px-8 py-2 border-b border-border bg-bg/70 backdrop-blur supports-[backdrop-filter]:bg-bg/40"
+>
+  <div class="flex items-center gap-3 text-text-dim text-xs">
+    <span class="flex gap-1" aria-hidden="true">
+      <span class="size-2 rounded-full bg-error/70"></span>
+      <span class="size-2 rounded-full bg-amber/70"></span>
+      <span class="size-2 rounded-full bg-phosphor/70"></span>
+    </span>
+    <span class="font-mono">chrisgoac@portfolio: ~</span>
+  </div>
+  <div class="flex items-center gap-2 text-xs font-mono">
+    <button id="lang-toggle" class="px-2 py-1 border border-border rounded hover:bg-bg-elevated transition">
+      <span data-i18n="topbar.lang">{t.topbar.lang}</span>
+    </button>
+    <button id="palette-toggle" class="px-2 py-1 border border-border rounded hover:bg-bg-elevated transition" aria-label="Command palette">
+      {t.topbar.cmd}
+    </button>
+    <button id="help-toggle" class="px-2 py-1 border border-border rounded hover:bg-bg-elevated transition" aria-label="Help">
+      {t.topbar.help}
+    </button>
+  </div>
+</header>
