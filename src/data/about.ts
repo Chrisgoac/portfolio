@@ -3,11 +3,11 @@ export const about = {
   handle: "chrisgoac",
   location: "L'Hospitalet de Llobregat, Catalunya",
   pronouns: "he/him",
-  role: { es: "Fullstack Developer @ Fagron Genomics", en: "Fullstack Developer @ Fagron Genomics" },
-  education: { es: "DAW + Bioinformática · INS Provençana", en: "Web Dev + Bioinformatics · INS Provençana" },
+  role: { es: "Desarrollador en Fagron Genomics", en: "Developer at Fagron Genomics" },
+  education: { es: "DAW + Bioinformática, INS Provençana", en: "Web Dev + Bioinformatics, INS Provençana" },
   awards: [
-    { es: "Mejor expediente SMX-1 (2021) · INS Provençana", en: "Top academic record SMX-1 (2021) · INS Provençana" },
-    { es: "Mejor expediente SMX-2 (2022) · INS Provençana", en: "Top academic record SMX-2 (2022) · INS Provençana" },
+    { es: "Mejor expediente SMX-1 (2021), INS Provençana", en: "Top academic record SMX-1 (2021), INS Provençana" },
+    { es: "Mejor expediente SMX-2 (2022), INS Provençana", en: "Top academic record SMX-2 (2022), INS Provençana" },
   ],
   certs: [
     { name: "Programación en Python", issuer: "Udemy", year: 2022 },

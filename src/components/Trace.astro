@@ -1,0 +1,59 @@
+---
+// A Sanger chromatogram drawn from a fixed read: one coloured trace per base.
+interface Props { label: string }
+const { label } = Astro.props;
+
+const READ = "GATTACACGTCAGGCTAACGTTAGCCATGGCTACGATCGGATCCATTGCAAGTCCTAGA";
+const W = 1400, H = 170, BASE = 150, STEP = (W - 40) / READ.length, SIGMA = STEP * 0.3;
+
+// ponytail: fixed-seed LCG so the build is deterministic, no dependency
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const peaks = [...READ].map((b, i) => ({ b, x: 20 + STEP * (i + 0.5), h: 55 + rand() * 70 }));
+
+const channels = (["A", "C", "G", "T"] as const).map((b) => {
+  const mine = peaks.filter((p) => p.b === b);
+  // only draw where the channel rises, so the flat stretches don't stack on the axis
+  let d = "", pen = false;
+  for (let x = 0; x <= W; x += 3) {
+    const y = mine.reduce((s, p) => s + p.h * Math.exp(-((x - p.x) ** 2) / (2 * SIGMA ** 2)), 0);
+    if (y < 0.5) { pen = false; continue; }
+    d += `${pen ? "L" : "M"}${x} ${(BASE - y).toFixed(1)}`;
+    pen = true;
+  }
+  return { b, d };
+});
+---
+<figure class="trace" role="img" aria-label={label}>
+  <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
+    <line x1="0" x2={W} y1={BASE} y2={BASE} class="axis" />
+    {channels.map(({ b, d }) => <path d={d} pathLength="1" class={`ch ch-${b}`} />)}
+    {peaks.map((p, i) => (
+      <text x={p.x} y={BASE - p.h - 10} class={`base ch-${p.b}`} style={`--i:${i}`}>{p.b}</text>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .trace {
+    margin: 0;
+    overflow: hidden;
+    /* the read runs off the right edge on narrow screens, like a viewer window */
+  }
+  svg { display: block; width: max(100%, 860px); height: auto; overflow: visible; }
+  .axis { stroke: var(--rule); stroke-width: 1; }
+  .ch { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .ch-A { stroke: var(--a); fill: var(--a); }
+  .ch-C { stroke: var(--c); fill: var(--c); }
+  .ch-G { stroke: var(--g); fill: var(--g); }
+  .ch-T { stroke: var(--t); fill: var(--t); }
+  path.ch { fill: none; }
+  .base { font: 600 15px var(--font); text-anchor: middle; stroke: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ch { animation: draw 1.8s cubic-bezier(.6, 0, .2, 1) .15s both; }
+    .base { animation: call .4s ease-out both; animation-delay: calc(.35s + var(--i) * 22ms); }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes call { from { opacity: 0; transform: translateY(4px); } }
+</style>

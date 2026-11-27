@@ -14,11 +14,35 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    slug: "gestademy-2026",
+    startYear: 2026, startMonth: 10, ongoing: true,
+    title: { es: "Cofundador", en: "Co-founder" },
+    company: "Gestademy",
+    location: "Barcelona",
+    employment: { es: "Proyecto propio", en: "Own company" },
+    bullets: [
+      { es: "Software de gestión para academias de refuerzo escolar e idiomas.",
+        en: "Management software for tutoring and language academies." },
+    ],
+  },
+  {
+    slug: "doyclase-2026",
+    startYear: 2026, startMonth: 4, ongoing: true,
+    title: { es: "Fundador", en: "Founder" },
+    company: "DoyClase",
+    location: "Barcelona",
+    employment: { es: "Proyecto propio", en: "Own company" },
+    bullets: [
+      { es: "La app para profesores particulares: producto, código e infraestructura.",
+        en: "The app for private tutors: product, code and infrastructure." },
+    ],
+  },
+  {
     slug: "fagron-2026",
     startYear: 2026, startMonth: 1, ongoing: true,
     title: { es: "PHP Developer", en: "PHP Developer" },
     company: "Fagron Genomics",
-    location: "Terrassa · Híbrido",
+    location: "Terrassa, Híbrido",
     employment: { es: "Jornada completa", en: "Full-time" },
     bullets: [
       { es: "Desarrollo backend en PHP para plataformas de genética clínica.",
@@ -58,7 +82,7 @@ export const experience: Experience[] = [
     startYear: 2024, startMonth: 1, endYear: 2024, endMonth: 6,
     title: { es: "Fullstack Developer", en: "Fullstack Developer" },
     company: "Barcelona Supercomputing Center",
-    location: "Barcelona · Híbrido",
+    location: "Barcelona, Híbrido",
     employment: { es: "Prácticas", en: "Internship" },
     bullets: [
       { es: "Diseñé y desarrollé YieldDB, una aplicación para introducción y verificación masiva de datos genómicos.",

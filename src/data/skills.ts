@@ -1,24 +1,9 @@
-export type SkillCategoryId =
-  | "languages" | "frameworks" | "databases" | "cloud" | "systems" | "bio";
+export type SkillGroup = { label: { es: string; en: string }; items: string[] };
 
-export type SkillCategory = {
-  id: SkillCategoryId;
-  label: { es: string; en: string };
-  weight: number;            // 0..1, perceived strength for the bar
-  items: string[];           // displayed chips
-};
-
-export const skills: SkillCategory[] = [
-  { id: "languages",  label: { es: "lenguajes",        en: "languages"   }, weight: 0.85,
-    items: ["python", "typescript", "javascript", "php", "sql", "pl/sql", "html", "css", "xml"] },
-  { id: "frameworks", label: { es: "frameworks",       en: "frameworks"  }, weight: 0.72,
-    items: ["flask", "react", "laravel", "astro"] },
-  { id: "databases",  label: { es: "bases de datos",   en: "databases"   }, weight: 0.65,
-    items: ["postgresql", "mongodb", "sqlite", "mariadb"] },
-  { id: "cloud",      label: { es: "cloud & devops",   en: "cloud & devops" }, weight: 0.55,
-    items: ["azure", "aws", "aws iot", "cloudflare", "docker", "git"] },
-  { id: "systems",    label: { es: "sistemas",         en: "systems"     }, weight: 0.78,
-    items: ["linux", "bash", "vcenter", "zabbix", "windows"] },
-  { id: "bio",        label: { es: "bioinformática / data", en: "bioinformatics / data" }, weight: 0.45,
-    items: ["blast", "pandas", "plotly", "pytest", "genomic data"] },
+export const skills: SkillGroup[] = [
+  { label: { es: "Lenguajes", en: "Languages" }, items: ["TypeScript", "JavaScript", "Python", "PHP", "SQL", "PL/SQL"] },
+  { label: { es: "Web", en: "Web" }, items: ["Next.js", "React", "Astro", "Flask", "Symfony", "Laravel"] },
+  { label: { es: "Datos", en: "Data" }, items: ["PostgreSQL", "Prisma", "Drizzle", "MariaDB", "MongoDB", "SQLite"] },
+  { label: { es: "Infraestructura", en: "Infrastructure" }, items: ["Linux", "Docker", "Bash", "AWS", "Azure", "Cloudflare", "vCenter", "Zabbix"] },
+  { label: { es: "Bioinformática", en: "Bioinformatics" }, items: ["BLAST", "pandas", "Plotly"] },
 ];
