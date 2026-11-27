@@ -45,7 +45,7 @@ const ticks = bars.filter((b) => b.d.endsWith("-01"));
   .gs { fill: var(--gs); }
   .axis { stroke: var(--ink); stroke-width: 1; }
   .tick { font: 500 17px var(--font); fill: var(--muted); }
-  figcaption { margin-top: .75rem; font-size: 1rem; color: var(--muted); max-width: 60ch; }
+  figcaption { margin-top: .75rem; font-size: 1rem; color: var(--muted); }
 
   @media (prefers-reduced-motion: no-preference) {
     g { transform-box: fill-box; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 5ms); }
