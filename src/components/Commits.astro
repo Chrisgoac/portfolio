@@ -1,30 +1,36 @@
 ---
-// My daily commits per product, snapshotted by scripts/commits.mjs.
+// My daily commits per repo, snapshotted by scripts/commits.mjs. Stacked bottom-up in series order.
 import json from "@/data/commits.json";
-const data = json as { days: [string, number, number][] };
+const data = json as unknown as { series: string[]; days: [string, ...number[]][] };
 
 interface Props { months: readonly string[]; label: string }
 const { months, label } = Astro.props;
 
 const W = 1400, H = 194, BASE = 160, TOP = 8;
 const step = W / data.days.length, bar = Math.max(1.5, step * 0.62);
-const max = Math.max(...data.days.map(([, a, b]) => a + b));
-// sqrt so a 169-commit day doesn't flatten every normal one
+const sum = (c: number[]) => c.reduce((a, b) => a + b, 0);
+const max = Math.max(...data.days.map(([, ...c]) => sum(c)));
+// sqrt so one huge day doesn't flatten every normal one
 const h = (n: number) => (Math.sqrt(n) / Math.sqrt(max)) * (BASE - TOP);
 
-const bars = data.days.map(([d, dc, gs], i) => {
-  const x = i * step + (step - bar) / 2, hTot = h(dc + gs), hDc = hTot * (dc / (dc + gs || 1));
-  return { d, x, dc, gs, hDc, hGs: hTot - hDc, i };
+const bars = data.days.map(([d, ...c], i) => {
+  const total = sum(c), hTot = h(total);
+  let y = BASE;
+  const segs = c.map((n, k) => {
+    const sh = total ? hTot * (n / total) : 0;
+    y -= sh;
+    return { name: data.series[k], y, sh };
+  }).filter((s) => s.sh > 0);
+  return { d, x: i * step + (step - bar) / 2, segs, i };
 });
 const ticks = bars.filter((b) => b.d.endsWith("-01"));
 ---
 <figure class="commits">
   <div class="scroller">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
-      {bars.filter((b) => b.dc + b.gs).map((b) => (
+      {bars.filter((b) => b.segs.length).map((b) => (
         <g style={`--i:${b.i}`}>
-          {b.dc > 0 && <rect class="dc" x={b.x} y={BASE - b.hDc} width={bar} height={b.hDc} />}
-          {b.gs > 0 && <rect class="gs" x={b.x} y={BASE - b.hDc - b.hGs} width={bar} height={b.hGs} />}
+          {b.segs.map((s) => <rect class={s.name} x={b.x} y={s.y} width={bar} height={s.sh} />)}
         </g>
       ))}
       <line x1="0" x2={W} y1={BASE + .5} y2={BASE + .5} class="axis" />
@@ -41,14 +47,15 @@ const ticks = bars.filter((b) => b.d.endsWith("-01"));
   /* narrow screens keep the most recent months: clip from the left */
   .scroller { display: flex; justify-content: flex-end; overflow: hidden; }
   svg { display: block; flex: none; width: max(100%, 720px); height: auto; }
-  .dc { fill: var(--dc); }
-  .gs { fill: var(--gs); }
+  .doyclase { fill: var(--dc); }
+  .gestademy { fill: var(--gs); }
+  .fagron { fill: var(--fg); }
   .axis { stroke: var(--ink); stroke-width: 1; }
   .tick { font: 500 17px var(--font); fill: var(--muted); }
   figcaption { margin-top: .75rem; font-size: 1rem; color: var(--muted); }
 
   @media (prefers-reduced-motion: no-preference) {
-    g { transform-box: fill-box; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 5ms); }
+    g { transform-box: fill-box; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 3ms); }
   }
   @keyframes grow { from { transform: scaleY(0); } }
 </style>

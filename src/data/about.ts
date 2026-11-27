@@ -4,14 +4,24 @@ export const about = {
   location: "L'Hospitalet de Llobregat, Catalunya",
   pronouns: "he/him",
   role: { es: "Desarrollador en Fagron Genomics", en: "Developer at Fagron Genomics" },
-  education: { es: "DAW + Bioinformática, INS Provençana", en: "Web Dev + Bioinformatics, INS Provençana" },
-  awards: [
-    { es: "Mejor expediente SMX-1 (2021), INS Provençana", en: "Top academic record SMX-1 (2021), INS Provençana" },
-    { es: "Mejor expediente SMX-2 (2022), INS Provençana", en: "Top academic record SMX-2 (2022), INS Provençana" },
+  // ponytail: DAW years inferred from the BSC internship (2024); confirm
+  education: [
+    {
+      from: 2022, to: 2024, school: "INS Provençana",
+      title: { es: "Desarrollo de Aplicaciones Web + Bioinformática", en: "Web Application Development + Bioinformatics" },
+      note: { es: "Diploma a la mejor trayectoria del ciclo (DAWBio). Prácticas en el Barcelona Supercomputing Center.",
+              en: "Award for the best record of the programme (DAWBio). Internship at the Barcelona Supercomputing Center." },
+    },
+    {
+      from: 2020, to: 2022, school: "INS Provençana",
+      title: { es: "Sistemas Microinformáticos y Redes", en: "Microcomputer Systems and Networks" },
+      note: { es: "Mejor expediente en primero (2021) y en segundo (2022).",
+              en: "Top academic record in the first (2021) and second (2022) year." },
+    },
   ],
   certs: [
-    { name: "Programación en Python", issuer: "Udemy", year: 2022 },
-    { name: "Bash scripting y automatización", issuer: "OpenWebinars", year: 2022 },
+    { name: { es: "Programación en Python", en: "Python programming" }, issuer: "Udemy", year: 2022 },
+    { name: { es: "Bash scripting y automatización", en: "Bash scripting and automation" }, issuer: "OpenWebinars", year: 2022 },
   ],
   languages: [
     { code: "es", label: { es: "español", en: "spanish" }, level: { es: "nativo", en: "native" } },

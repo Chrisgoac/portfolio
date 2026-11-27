@@ -10,6 +10,7 @@ import { skills } from "@/data/skills";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
+const dots: Record<string, string> = { "Fagron Genomics": "fg", DoyClase: "dc", Gestademy: "gs" };
 const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 ---
 <Layout title={s.title} description={s.description} lang={lang}>
@@ -31,11 +32,12 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
       <p class="sub">{s.sub}</p>
     </div>
 
+    <Commits months={s.months} label={s.chartLabel}>
+      {s.chartBefore}{" "}<span class="key fg">Fagron Genomics</span>, <span class="key dc">DoyClase</span>{` ${s.chartAnd} `}<span class="key gs">Gestademy</span>.
+    </Commits>
+
     <section class="products" aria-labelledby="building">
       <h2 id="building">{s.building}</h2>
-      <Commits months={s.months} label={s.chartLabel}>
-        {s.chartBefore}{" "}<span class="k-dc">DoyClase</span>{` ${s.chartAnd} `}<span class="k-gs">Gestademy</span>.
-      </Commits>
       {products.map((p) => (
         <article class="product" style={`--band:${p.band}`}>
           <header class="product-head">
@@ -64,26 +66,46 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 
     <section class="path" aria-labelledby="path">
       <h2 id="path">{s.path}</h2>
-      <ol class="jobs">
+      <ol class="rows">
         {experience.map((e) => (
-          <li>
+          <li class:list={["row", e.ongoing && "now", dots[e.company]]}>
             <p class="when">
-              {ym(e.startYear, e.startMonth)} – {e.ongoing ? s.now : ym(e.endYear!, e.endMonth!)}
+              <span class="year">{e.startYear}</span>
+              <span class="range">{ym(e.startYear, e.startMonth)} – {e.ongoing ? s.now : ym(e.endYear!, e.endMonth!)}</span>
             </p>
-            <div>
-              <h3>{e.title[lang]}, {e.company}</h3>
+            <div class="what">
+              <h3>{e.company}</h3>
+              <p class="role">{e.title[lang]}</p>
               <p class="small">{e.location}. {e.employment[lang]}.</p>
             </div>
             <ul>{e.bullets.map((b) => <li>{b[lang]}</li>)}</ul>
           </li>
         ))}
       </ol>
+    </section>
+
+    <section class="path" aria-labelledby="studies">
+      <h2 id="studies">{s.studies}</h2>
+      <ol class="rows">
+        {about.education.map((ed) => (
+          <li class="row">
+            <p class="when">
+              <span class="year">{ed.from}</span>
+              <span class="range">{ed.from} – {ed.to}</span>
+            </p>
+            <div class="what">
+              <h3>{ed.title[lang]}</h3>
+              <p class="role">{ed.school}</p>
+            </div>
+            <ul><li>{ed.note[lang]}</li></ul>
+          </li>
+        ))}
+      </ol>
 
       <div class="facts">
         <div>
-          <h3>{s.studies}</h3>
-          <p>{about.education[lang]}</p>
-          {about.awards.map((a) => <p class="small">{a[lang]}</p>)}
+          <h3>{s.certs}</h3>
+          {about.certs.map((c) => <p>{c.name[lang]}<br /><span class="small">{c.issuer}, {c.year}</span></p>)}
         </div>
         <div>
           <h3>{s.languages}</h3>
@@ -151,17 +173,16 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     font-weight: 700;
   }
 
-  .products :global(.commits) { margin: -1rem 0 clamp(4rem, 10vh, 6rem); }
-  .k-dc, .k-gs { font-weight: 600; white-space: nowrap; }
-  .k-dc::before, .k-gs::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; }
-  .k-dc { color: var(--ink); } .k-dc::before { background: var(--dc); }
-  .k-gs { color: var(--ink); } .k-gs::before { background: var(--gs); }
+  main > :global(.commits) { margin-bottom: clamp(4rem, 12vh, 8rem); }
+  .key { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .key::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; background: var(--k); }
+  .key.dc { --k: var(--dc); } .key.gs { --k: var(--gs); } .key.fg { --k: var(--fg); }
 
   .intro {
     display: grid; gap: 1rem 4rem;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: start;
-    padding: clamp(3rem, 8vh, 5rem) 0 clamp(4rem, 12vh, 8rem);
+    padding: clamp(3rem, 8vh, 5rem) 0 clamp(3rem, 8vh, 5rem);
   }
   .lead { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; max-width: 22ch; }
   .sub { color: var(--muted); max-width: 40ch; }
@@ -200,37 +221,49 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   dt { font-weight: 600; font-size: 1rem; }
   dd { margin: .15rem 0 1.25rem; color: var(--muted); font-size: 1rem; max-width: 60ch; }
 
-  /* experience */
-  .path { padding: clamp(2rem, 6vh, 4rem) 0 clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--rule); }
-  .jobs { list-style: none; margin: 0; padding: 0; }
-  .jobs > li {
-    display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.2fr); gap: .25rem 2.5rem;
-    padding: 1.25rem 0; border-top: 1px solid var(--rule);
+  /* experience and education */
+  .path { padding: clamp(3rem, 8vh, 5rem) 0 clamp(2rem, 6vh, 4rem); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.15fr); gap: .5rem 2.5rem;
+    padding: 1.75rem 0; border-top: 1px solid var(--rule);
   }
-  .when { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 1rem; padding-top: .15rem; }
-  .jobs h3 { font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.3; }
-  .jobs ul { margin: 0; padding: 0; list-style: none; font-size: 1rem; }
-  .jobs ul li + li { margin-top: .35rem; }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+  .when { display: flex; flex-direction: column; gap: .2rem; font-variant-numeric: tabular-nums; }
+  .year { font: 700 clamp(1.75rem, 3vw, 2.25rem)/1 var(--display); letter-spacing: -0.03em; color: var(--muted); }
+  .now .year { color: var(--ink); }
+  .range { font-size: .9375rem; color: var(--muted); }
+  .what h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; }
+  /* own products and current job carry their chart colour */
+  .row.dc .what h3::before, .row.gs .what h3::before, .row.fg .what h3::before {
+    content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
+    margin-right: .4em; vertical-align: .12em; background: var(--dot);
+  }
+  .row.dc { --dot: var(--dc); } .row.gs { --dot: var(--gs); } .row.fg { --dot: var(--fg); }
+  .role { font-weight: 600; margin-top: .3rem; }
+  .what .small { margin-top: .15rem; }
+  .row ul { margin: 0; padding: 0; list-style: none; font-size: 1rem; padding-top: .35rem; }
+  .row ul li + li { margin-top: .4rem; }
 
-  .facts { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 2.5rem; margin-top: 3.5rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 2.5rem; margin-top: 3.5rem; padding-bottom: clamp(2rem, 6vh, 4rem); }
   .facts h3 { font-size: 1.1875rem; margin-bottom: .75rem; }
   .facts p { font-size: 1rem; }
-  .facts p + p { margin-top: .3rem; }
+  .facts p + p { margin-top: .6rem; }
   .tools dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.5rem; }
   .tools dd { margin: 0; }
 
   /* contact */
   .contact {
-    position: relative; color: var(--paper);
+    position: relative; color: var(--on-foot);
     padding: clamp(4rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem); margin-top: clamp(2rem, 6vh, 4rem);
   }
   .contact::before {
     content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%);
-    background: var(--ink);
+    background: var(--foot);
   }
   .contact h2 { margin-bottom: 1rem; font-size: clamp(2.5rem, 6vw, 4.5rem); }
-  .contact a { color: var(--paper); }
-  .contact :focus-visible { outline-color: var(--paper); }
+  .contact a { color: var(--on-foot); }
+  .contact :focus-visible { outline-color: var(--on-foot); }
   .contact > p:first-of-type { max-width: 48ch; opacity: .75; }
   .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.25rem; margin: 2rem 0 2.5rem; }
   .mail a {
@@ -238,10 +271,10 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     text-decoration-color: var(--dc); text-decoration-thickness: .06em; overflow-wrap: anywhere;
   }
   .mail button {
-    font: 600 .9375rem var(--font); color: var(--paper); background: none; cursor: pointer;
-    border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); border-radius: 999px; padding: .45rem 1rem; min-height: 44px;
+    font: 600 .9375rem var(--font); color: var(--on-foot); background: none; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--on-foot) 35%, transparent); border-radius: 999px; padding: .45rem 1rem; min-height: 44px;
   }
-  .mail button:hover { border-color: var(--paper); }
+  .mail button:hover { border-color: var(--on-foot); }
   .elsewhere { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: 1rem; }
   .elsewhere span { opacity: .7; }
 
@@ -251,7 +284,8 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     .me { order: -1; width: 128px; }
     .product-head { grid-template-columns: 1fr; padding-bottom: 1.5rem; }
     .product { --band-h: 40%; }
-    .jobs > li { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .when { flex-direction: row; align-items: baseline; gap: .75rem; }
     .tools dl { grid-template-columns: 1fr; gap: 0; }
     .tools dd { margin-bottom: .6rem; }
   }
