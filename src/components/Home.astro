@@ -37,7 +37,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
         {s.chartBefore}{" "}<span class="k-dc">DoyClase</span>{` ${s.chartAnd} `}<span class="k-gs">Gestademy</span>.
       </Commits>
       {products.map((p) => (
-        <article class="product">
+        <article class="product" style={`--band:${p.band}`}>
           <header class="product-head">
             <h3>{p.name}</h3>
             <p class="product-meta">
@@ -151,7 +151,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     font-weight: 700;
   }
 
-  .products :global(.commits) { margin: -1rem 0 clamp(3rem, 8vh, 5rem); }
+  .products :global(.commits) { margin: -1rem 0 clamp(4rem, 10vh, 6rem); }
   .k-dc, .k-gs { font-weight: 600; white-space: nowrap; }
   .k-dc::before, .k-gs::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; }
   .k-dc { color: var(--ink); } .k-dc::before { background: var(--dc); }
@@ -169,19 +169,26 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 2.5rem; }
 
   /* products */
-  .product { padding: 0 0 clamp(4rem, 10vh, 7rem); }
-  .product + .product { padding-top: clamp(2.5rem, 6vh, 4rem); border-top: 1px solid var(--rule); }
+  .product { position: relative; padding: 0 0 clamp(4rem, 10vh, 7rem); }
+  /* full-bleed band in the product's own colour, ending halfway down the screenshot */
+  .product::before {
+    content: ""; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+    height: var(--band-h, 60%); background: var(--band);
+  }
   .product-head {
     display: grid; grid-template-columns: auto 1fr auto; gap: .5rem 2rem;
-    align-items: baseline; margin-bottom: 1.5rem;
+    align-items: baseline; padding: clamp(3rem, 8vh, 5rem) 0 2rem; color: #fff;
   }
-  .product-head h3 { font-size: clamp(2.5rem, 6vw, 4.75rem); letter-spacing: -0.04em; line-height: .95; }
-  .product-meta { color: var(--muted); font-size: 1rem; line-height: 1.35; }
-  .product-link { font-size: 1.125rem; font-weight: 600; }
+  .product-head h3 { font-size: clamp(2.75rem, 7vw, 5.5rem); letter-spacing: -0.04em; line-height: .95; }
+  .product-meta { color: rgb(255 255 255 / .78); font-size: 1rem; line-height: 1.35; }
+  .product-link { font-size: 1.125rem; font-weight: 600; color: #fff; text-decoration-color: rgb(255 255 255 / .5); }
+  .product-link:hover { text-decoration-color: #fff; }
+  .product-head :focus-visible { outline-color: #fff; }
   .shot {
-    display: block; border-radius: 10px; overflow: hidden;
+    display: block; border-radius: 12px; overflow: hidden;
     border: 1px solid var(--rule); background: var(--shot);
   }
+  .product .shot { border: 0; box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 24px 60px -24px rgb(0 0 0 / .45); }
   .shot img { width: 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   .shot:hover img { transform: scale(1.012); }
   .product-body {
@@ -213,28 +220,37 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .tools dd { margin: 0; }
 
   /* contact */
-  .contact { padding: clamp(3rem, 8vh, 5rem) 0 4rem; border-top: 2px solid var(--ink); }
-  .contact h2 { margin-bottom: 1rem; }
-  .contact > p:first-of-type { max-width: 48ch; color: var(--muted); }
+  .contact {
+    position: relative; color: var(--paper);
+    padding: clamp(4rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem); margin-top: clamp(2rem, 6vh, 4rem);
+  }
+  .contact::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--ink);
+  }
+  .contact h2 { margin-bottom: 1rem; font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  .contact a { color: var(--paper); }
+  .contact :focus-visible { outline-color: var(--paper); }
+  .contact > p:first-of-type { max-width: 48ch; opacity: .75; }
   .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.25rem; margin: 2rem 0 2.5rem; }
   .mail a {
     font-size: clamp(1.6rem, 5.4vw, 4.25rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1;
-    color: var(--ink); text-decoration-color: var(--dc); text-decoration-thickness: .06em; overflow-wrap: anywhere;
+    text-decoration-color: var(--dc); text-decoration-thickness: .06em; overflow-wrap: anywhere;
   }
   .mail button {
-    font: 600 .9375rem var(--font); color: var(--ink); background: none; cursor: pointer;
-    border: 1px solid var(--rule); border-radius: 999px; padding: .45rem 1rem; min-height: 44px;
+    font: 600 .9375rem var(--font); color: var(--paper); background: none; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); border-radius: 999px; padding: .45rem 1rem; min-height: 44px;
   }
-  .mail button:hover { border-color: var(--ink); }
+  .mail button:hover { border-color: var(--paper); }
   .elsewhere { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: 1rem; }
-  .elsewhere span { color: var(--muted); }
+  .elsewhere span { opacity: .7; }
 
   @media (max-width: 860px) {
     .intro, .product-body, .facts { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; }
     .me { order: -1; width: 128px; }
-    .product-head { grid-template-columns: 1fr auto; }
-    .product-meta { grid-column: 1 / -1; grid-row: 2; }
+    .product-head { grid-template-columns: 1fr; padding-bottom: 1.5rem; }
+    .product { --band-h: 40%; }
     .jobs > li { grid-template-columns: 1fr; }
     .tools dl { grid-template-columns: 1fr; gap: 0; }
     .tools dd { margin-bottom: .6rem; }

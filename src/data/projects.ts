@@ -6,6 +6,7 @@ export type Product = {
   href: string;
   domain: string;
   image: string;
+  band: string;
   alt: T;
   role: T;
   since: T;
@@ -21,6 +22,7 @@ export const products: Product[] = [
     href: "https://doyclase.com",
     domain: "doyclase.com",
     image: "/projects/doyclase.webp",
+    band: "#0e5e58",
     alt: {
       es: "Portada de DoyClase con el panel de inicio de un profesor: clases de hoy, cobros pendientes y avisos enviados a las familias.",
       en: "DoyClase homepage showing a tutor's dashboard: today's lessons, pending payments and notices sent to families.",
@@ -43,6 +45,7 @@ export const products: Product[] = [
     href: "https://gestademy.com",
     domain: "gestademy.com",
     image: "/projects/gestademy.webp",
+    band: "#1d3b9f",
     alt: {
       es: "Pantalla «Hoy en el centro» de Gestademy: faltas del día con el correo a la familia ya preparado, justificadas y avisos para coordinación.",
       en: "Gestademy's “Today at the centre” screen: the day's absences with the email to the family already drafted, excused absences and notes for coordination.",
