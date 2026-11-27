@@ -9,7 +9,7 @@ const H = homedir();
 const REPOS = {
   fagron: ["fagron", "backend-microservice", "backend-microservice-bkp", "genomics", "cve-checker", "laboratoryAPI", "UpLab"]
     .map((r) => `${H}/${r}`),
-  doyclase: [`${H}/Desktop/TeacherControlV2/teacher-platform`],
+  doyclase: ["teacher-platform", "doyclase-app", "teacher-mobile-app"].map((r) => `${H}/Desktop/TeacherControlV2/${r}`),
   gestademy: [`${H}/gestademy`, `${H}/gestademy-landing`],
 };
 const ME = "Christian|chrisgoac|González";
