@@ -1,0 +1,55 @@
+---
+// My daily commits per product, snapshotted by scripts/commits.mjs.
+import json from "@/data/commits.json";
+const data = json as { total: number; days: [string, number, number][] };
+
+interface Props { months: readonly string[]; label: string }
+const { months, label } = Astro.props;
+
+const W = 1400, H = 194, BASE = 160, TOP = 8;
+const step = W / data.days.length, bar = Math.max(1.5, step * 0.62);
+const max = Math.max(...data.days.map(([, a, b]) => a + b));
+// sqrt so a 169-commit day doesn't flatten every normal one
+const h = (n: number) => (Math.sqrt(n) / Math.sqrt(max)) * (BASE - TOP);
+
+const bars = data.days.map(([d, dc, gs], i) => {
+  const x = i * step + (step - bar) / 2, hTot = h(dc + gs), hDc = hTot * (dc / (dc + gs || 1));
+  return { d, x, dc, gs, hDc, hGs: hTot - hDc, i };
+});
+const ticks = bars.filter((b) => b.d.endsWith("-01"));
+---
+<figure class="commits">
+  <div class="scroller">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      {bars.filter((b) => b.dc + b.gs).map((b) => (
+        <g style={`--i:${b.i}`}>
+          <title>{`${b.d}: DoyClase ${b.dc}, Gestademy ${b.gs}`}</title>
+          {b.dc > 0 && <rect class="dc" x={b.x} y={BASE - b.hDc} width={bar} height={b.hDc} />}
+          {b.gs > 0 && <rect class="gs" x={b.x} y={BASE - b.hDc - b.hGs} width={bar} height={b.hGs} />}
+        </g>
+      ))}
+      <line x1="0" x2={W} y1={BASE + .5} y2={BASE + .5} class="axis" />
+      {ticks.map((b) => (
+        <text x={b.x} y={BASE + 26} class="tick">{months[Number(b.d.slice(5, 7)) - 1]}</text>
+      ))}
+    </svg>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .commits { margin: 0; }
+  /* narrow screens keep the most recent months: clip from the left */
+  .scroller { display: flex; justify-content: flex-end; overflow: hidden; }
+  svg { display: block; flex: none; width: max(100%, 720px); height: auto; }
+  .dc { fill: var(--dc); }
+  .gs { fill: var(--gs); }
+  .axis { stroke: var(--ink); stroke-width: 1; }
+  .tick { font: 500 17px var(--font); fill: var(--muted); }
+  figcaption { margin-top: .75rem; font-size: 1rem; color: var(--muted); max-width: 60ch; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    g { transform-box: fill-box; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 5ms); }
+  }
+  @keyframes grow { from { transform: scaleY(0); } }
+</style>

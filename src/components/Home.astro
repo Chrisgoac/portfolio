@@ -1,15 +1,17 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Trace from "@/components/Trace.astro";
+import Commits from "@/components/Commits.astro";
 import { t, type Lang } from "@/i18n";
 import { about } from "@/data/about";
 import { products, projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { skills } from "@/data/skills";
+import commits from "@/data/commits.json";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
+const total = commits.total.toLocaleString(lang === "es" ? "es-ES" : "en-GB");
 const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 ---
 <Layout title={s.title} description={s.description} lang={lang}>
@@ -21,10 +23,11 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 
     <section class="hero">
       <h1>Christian<br />González Acosta</h1>
+      <Commits months={s.months} label={s.chartLabel(total)}>
+        {s.chartBefore(total)}{" "}<span class="k-dc">DoyClase</span>{` ${s.chartAnd} `}<span class="k-gs">Gestademy</span>.
+      </Commits>
     </section>
   </div>
-
-  <div class="trace-band"><Trace label={s.traceLabel} /></div>
 
   <main class="wrap">
     <div class="intro">
@@ -158,14 +161,17 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     font-weight: 700;
   }
 
-  .trace-band { margin: clamp(.5rem, 2vw, 1.5rem) 0 0; padding-left: var(--gutter); }
+  .hero :global(.commits) { margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .k-dc, .k-gs { font-weight: 600; white-space: nowrap; }
+  .k-dc::before, .k-gs::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; }
+  .k-dc { color: var(--ink); } .k-dc::before { background: var(--dc); }
+  .k-gs { color: var(--ink); } .k-gs::before { background: var(--gs); }
 
   .intro {
     display: grid; gap: 1rem 4rem;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: end;
-    padding: 2.5rem 0 clamp(4rem, 12vh, 8rem);
-    border-top: 1px solid var(--rule);
+    padding: clamp(3rem, 8vh, 5rem) 0 clamp(4rem, 12vh, 8rem);
   }
   .lead { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; max-width: 22ch; }
   .sub { color: var(--muted); max-width: 40ch; }
@@ -232,7 +238,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.25rem; margin: 2rem 0 2.5rem; }
   .mail a {
     font-size: clamp(1.6rem, 5.4vw, 4.25rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1;
-    color: var(--ink); text-decoration-color: var(--c); text-decoration-thickness: .06em; overflow-wrap: anywhere;
+    color: var(--ink); text-decoration-color: var(--dc); text-decoration-thickness: .06em; overflow-wrap: anywhere;
   }
   .mail button {
     font: 600 .9375rem var(--font); color: var(--ink); background: none; cursor: pointer;

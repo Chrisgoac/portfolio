@@ -36,12 +36,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     --muted: #5b616b;
     --rule: #e1e4e9;
     --shot: #eef0f3;
-    /* Sanger base colours */
-    --a: #1f9d55;
-    --c: #2f5fd0;
-    --g: #15181d;
-    --t: #d93a36;
-    --link: var(--c);
+    /* the two products' own colours */
+    --dc: #0f766e;
+    --gs: #1d3b9f;
+    --link: var(--gs);
     --gutter: clamp(16px, 4vw, 48px);
   }
   @media (prefers-color-scheme: dark) {
@@ -51,10 +49,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       --muted: #9aa1ab;
       --rule: #2a2f36;
       --shot: #1b1f24;
-      --a: #3ccf7f;
-      --c: #6f96ff;
-      --g: #cfd3d9;
-      --t: #ff6a62;
+      --dc: #2dd4bf;
+      --gs: #7c9bff;
     }
   }
 
@@ -71,8 +67,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   img { max-width: 100%; height: auto; display: block; }
   a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--gs); outline-offset: 3px; border-radius: 2px; }
   h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
   p { margin: 0; }
-  ::selection { background: var(--c); color: var(--paper); }
+  ::selection { background: var(--gs); color: var(--paper); }
 </style>
