@@ -10,7 +10,7 @@ import { skills } from "@/data/skills";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
-const dots: Record<string, string> = { "Fagron Genomics": "fg", DoyClase: "dc", Gestademy: "gs" };
+const dots: Record<string, string> = { "Fagron Genomics": "fg", DoyClase: "dc", Gestademy: "gs", XtrudeCrafts: "xc" };
 const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 ---
 <Layout title={s.title} description={s.description} lang={lang}>
@@ -33,7 +33,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     </div>
 
     <Commits months={s.months} label={s.chartLabel}>
-      {s.chartBefore}{" "}<span class="key fg">Fagron Genomics</span>, <span class="key dc">DoyClase</span>{` ${s.chartAnd} `}<span class="key gs">Gestademy</span>.
+      {s.chartBefore}{" "}<span class="key fg">Fagron Genomics</span>, <span class="key dc">DoyClase</span>, <span class="key gs">Gestademy</span>{` ${s.chartAnd} `}<span class="key xc">XtrudeCrafts</span>.
     </Commits>
 
     <section class="products" aria-labelledby="building">
@@ -176,7 +176,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   main > :global(.commits) { margin-bottom: clamp(4rem, 12vh, 8rem); }
   .key { font-weight: 600; color: var(--ink); white-space: nowrap; }
   .key::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; background: var(--k); }
-  .key.dc { --k: var(--dc); } .key.gs { --k: var(--gs); } .key.fg { --k: var(--fg); }
+  .key.dc { --k: var(--dc); } .key.gs { --k: var(--gs); } .key.fg { --k: var(--fg); } .key.xc { --k: var(--xc); }
 
   .intro {
     display: grid; gap: 1rem 4rem;
@@ -235,11 +235,11 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .range { font-size: .9375rem; color: var(--muted); }
   .what h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; }
   /* own products and current job carry their chart colour */
-  .row.dc .what h3::before, .row.gs .what h3::before, .row.fg .what h3::before {
+  .row.dc .what h3::before, .row.gs .what h3::before, .row.fg .what h3::before, .row.xc .what h3::before {
     content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%;
     margin-right: .4em; vertical-align: .12em; background: var(--dot);
   }
-  .row.dc { --dot: var(--dc); } .row.gs { --dot: var(--gs); } .row.fg { --dot: var(--fg); }
+  .row.dc { --dot: var(--dc); } .row.gs { --dot: var(--gs); } .row.fg { --dot: var(--fg); } .row.xc { --dot: var(--xc); }
   .role { font-weight: 600; margin-top: .3rem; }
   .what .small { margin-top: .15rem; }
   .row ul { margin: 0; padding: 0; list-style: none; font-size: 1rem; padding-top: .35rem; }

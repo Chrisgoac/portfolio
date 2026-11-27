@@ -62,4 +62,27 @@ export const products: Product[] = [
     },
     stack: ["Next.js 15", "PostgreSQL 17", "Drizzle", "Row Level Security", "Stripe", "Playwright", "Railway"],
   },
+  {
+    slug: "xtrudecrafts",
+    name: "XtrudeCrafts",
+    href: "https://www.xtrudecrafts.com",
+    domain: "xtrudecrafts.com",
+    image: "/projects/xtrudecrafts.webp",
+    band: "#b4430b",
+    alt: {
+      es: "Portada de XtrudeCrafts: impresión 3D con precio al instante y una caja para subir el archivo STL o 3MF.",
+      en: "XtrudeCrafts homepage: 3D printing with instant pricing and a box to upload an STL or 3MF file.",
+    },
+    role: { es: "Fundador. La web, la tienda y el taller.", en: "Founder. The site, the shop and the workshop." },
+    since: { es: "Desde noviembre de 2025", en: "Since November 2025" },
+    pitch: {
+      es: "Impresión 3D bajo pedido desde un taller en Barcelona. Subes tu STL o 3MF, ves el precio al momento y, si te encaja, lo pagas online. FDM, resina y SLS, desde una sola pieza.",
+      en: "Made-to-order 3D printing from a workshop in Barcelona. Upload an STL or 3MF, see the price straight away and, if it works for you, pay online. FDM, resin and SLS, from a single part.",
+    },
+    built: {
+      es: "El presupuestador que lee el modelo 3D en el navegador y calcula el precio, el pago con Stripe, el panel del taller para llevar los pedidos, los documentos en PDF y los correos al cliente.",
+      en: "The quoting tool that reads the 3D model in the browser and works out the price, Stripe checkout, the workshop's order dashboard, PDF documents and customer emails.",
+    },
+    stack: ["Next.js", "Three.js", "Firebase", "Stripe", "S3", "Resend", "OVH"],
+  },
 ];

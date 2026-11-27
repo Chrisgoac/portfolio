@@ -38,6 +38,18 @@ export const experience: Experience[] = [
     ],
   },
   {
+    slug: "xtrudecrafts-2025",
+    startYear: 2025, startMonth: 11, ongoing: true,
+    title: { es: "Fundador", en: "Founder" },
+    company: "XtrudeCrafts",
+    location: "Barcelona",
+    employment: { es: "Proyecto propio", en: "Own company" },
+    bullets: [
+      { es: "Impresión 3D bajo pedido con presupuesto al instante a partir del archivo.",
+        en: "Made-to-order 3D printing with instant quotes from the uploaded file." },
+    ],
+  },
+  {
     slug: "fagron-2026",
     startYear: 2026, startMonth: 1, ongoing: true,
     title: { es: "PHP Developer", en: "PHP Developer" },

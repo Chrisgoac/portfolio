@@ -17,7 +17,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={new URL("/", Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -43,6 +44,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     --dc: #0f766e;
     --gs: #1d3b9f;
     --fg: #8a919b;
+    --xc: #e8590c;
     --foot: #15181d;
     --on-foot: #fafbfc;
     --link: var(--gs);
@@ -58,6 +60,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       --dc: #2dd4bf;
       --gs: #7c9bff;
       --fg: #6b727c;
+      --xc: #ff8a3d;
       --foot: #1c2026;
       --on-foot: #e9ebee;
     }
