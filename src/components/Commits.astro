@@ -1,7 +1,7 @@
 ---
 // My daily commits per product, snapshotted by scripts/commits.mjs.
 import json from "@/data/commits.json";
-const data = json as { total: number; days: [string, number, number][] };
+const data = json as { days: [string, number, number][] };
 
 interface Props { months: readonly string[]; label: string }
 const { months, label } = Astro.props;
@@ -23,7 +23,6 @@ const ticks = bars.filter((b) => b.d.endsWith("-01"));
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
       {bars.filter((b) => b.dc + b.gs).map((b) => (
         <g style={`--i:${b.i}`}>
-          <title>{`${b.d}: DoyClase ${b.dc}, Gestademy ${b.gs}`}</title>
           {b.dc > 0 && <rect class="dc" x={b.x} y={BASE - b.hDc} width={bar} height={b.hDc} />}
           {b.gs > 0 && <rect class="gs" x={b.x} y={BASE - b.hDc - b.hGs} width={bar} height={b.hGs} />}
         </g>

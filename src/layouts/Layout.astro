@@ -1,5 +1,6 @@
 ---
-import "@fontsource-variable/familjen-grotesk";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import type { Lang } from "@/i18n";
 
 interface Props { title: string; description: string; lang: Lang }
@@ -21,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <link rel="preload" as="image" href="/christian.webp" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
@@ -30,7 +32,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style is:global>
   :root {
-    --font: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    --font: "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --display: "Funnel Display Variable", var(--font);
     --paper: #fafbfc;
     --ink: #15181d;
     --muted: #5b616b;
@@ -68,7 +71,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid var(--gs); outline-offset: 3px; border-radius: 2px; }
-  h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
   p { margin: 0; }
   ::selection { background: var(--gs); color: var(--paper); }
 </style>

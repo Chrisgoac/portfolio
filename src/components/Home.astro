@@ -3,15 +3,13 @@ import Layout from "@/layouts/Layout.astro";
 import Commits from "@/components/Commits.astro";
 import { t, type Lang } from "@/i18n";
 import { about } from "@/data/about";
-import { products, projects } from "@/data/projects";
+import { products } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { skills } from "@/data/skills";
-import commits from "@/data/commits.json";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
-const total = commits.total.toLocaleString(lang === "es" ? "es-ES" : "en-GB");
 const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 ---
 <Layout title={s.title} description={s.description} lang={lang}>
@@ -23,9 +21,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 
     <section class="hero">
       <h1>Christian<br />González Acosta</h1>
-      <Commits months={s.months} label={s.chartLabel(total)}>
-        {s.chartBefore(total)}{" "}<span class="k-dc">DoyClase</span>{` ${s.chartAnd} `}<span class="k-gs">Gestademy</span>.
-      </Commits>
+      <img class="me" src={about.photo} alt={s.photoAlt} width="800" height="800" fetchpriority="high" />
     </section>
   </div>
 
@@ -37,6 +33,9 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
 
     <section class="products" aria-labelledby="building">
       <h2 id="building">{s.building}</h2>
+      <Commits months={s.months} label={s.chartLabel}>
+        {s.chartBefore}{" "}<span class="k-dc">DoyClase</span>{` ${s.chartAnd} `}<span class="k-gs">Gestademy</span>.
+      </Commits>
       {products.map((p) => (
         <article class="product">
           <header class="product-head">
@@ -61,22 +60,6 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
           </div>
         </article>
       ))}
-    </section>
-
-    <section class="science" aria-labelledby="before">
-      <h2 id="before">{s.before}</h2>
-      <div class="science-grid">
-        {projects.map((p) => (
-          <article>
-            <h3><a href={p.href}>{p.title}</a> <span class="year">{p.year}</span></h3>
-            <p>{p.description[lang]}</p>
-            <p class="small">
-              {p.stack.join(", ")}
-              {p.repo && <>. <a href={p.repo}>{s.code}</a></>}
-            </p>
-          </article>
-        ))}
-      </div>
     </section>
 
     <section class="path" aria-labelledby="path">
@@ -153,7 +136,14 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .top a { color: var(--ink); text-decoration: none; }
   .top a:hover { text-decoration: underline; }
 
-  .hero { padding: clamp(2rem, 8vh, 6rem) 0 0; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem;
+    padding: clamp(2rem, 8vh, 6rem) 0 0;
+  }
+  .me {
+    width: clamp(180px, 22vw, 300px); aspect-ratio: 1; object-fit: cover;
+    border-radius: 999px 999px 18px 18px;
+  }
   h1 {
     font-size: clamp(3.1rem, 11.5vw, 10rem);
     line-height: .88;
@@ -161,7 +151,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
     font-weight: 700;
   }
 
-  .hero :global(.commits) { margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .products :global(.commits) { margin: -1rem 0 clamp(3rem, 8vh, 5rem); }
   .k-dc, .k-gs { font-weight: 600; white-space: nowrap; }
   .k-dc::before, .k-gs::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .3em; border-radius: 2px; vertical-align: -.02em; }
   .k-dc { color: var(--ink); } .k-dc::before { background: var(--dc); }
@@ -170,7 +160,7 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .intro {
     display: grid; gap: 1rem 4rem;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: end;
+    align-items: start;
     padding: clamp(3rem, 8vh, 5rem) 0 clamp(4rem, 12vh, 8rem);
   }
   .lead { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; max-width: 22ch; }
@@ -202,15 +192,6 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   dl { margin: 0; }
   dt { font-weight: 600; font-size: 1rem; }
   dd { margin: .15rem 0 1.25rem; color: var(--muted); font-size: 1rem; max-width: 60ch; }
-
-  /* science */
-  .science { padding: clamp(2rem, 6vh, 4rem) 0 clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--rule); }
-  .science-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .science-grid h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
-  .science-grid h3 a { color: var(--ink); }
-  .science-grid p { max-width: 52ch; }
-  .science-grid .small { margin-top: .6rem; }
-  .year { font-weight: 400; color: var(--muted); font-size: 1rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
   /* experience */
   .path { padding: clamp(2rem, 6vh, 4rem) 0 clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--rule); }
@@ -249,7 +230,9 @@ const ym = (y: number, m: number) => `${s.months[m - 1]} ${y}`;
   .elsewhere span { color: var(--muted); }
 
   @media (max-width: 860px) {
-    .intro, .product-body, .science-grid, .facts { grid-template-columns: 1fr; }
+    .intro, .product-body, .facts { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .me { order: -1; width: 128px; }
     .product-head { grid-template-columns: 1fr auto; }
     .product-meta { grid-column: 1 / -1; grid-row: 2; }
     .jobs > li { grid-template-columns: 1fr; }

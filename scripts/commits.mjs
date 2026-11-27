@@ -27,6 +27,5 @@ for (let t = new Date(FROM); t.toISOString().slice(0, 10) <= today; t.setUTCDate
   const d = t.toISOString().slice(0, 10);
   days.push([d, perDay[d]?.doyclase ?? 0, perDay[d]?.gestademy ?? 0]);
 }
-const total = days.reduce((s, [, a, b]) => s + a + b, 0);
-writeFileSync(new URL("../src/data/commits.json", import.meta.url), JSON.stringify({ total, days }) + "\n");
-console.log(`${days.length} days, ${total} commits`);
+writeFileSync(new URL("../src/data/commits.json", import.meta.url), JSON.stringify({ days }) + "\n");
+console.log(`${days.length} days`);
