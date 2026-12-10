@@ -34,8 +34,8 @@ export const products: Product[] = [
       en: "The app for private tutors. Schedule, students, lesson packs and payments in one place. When you move a lesson it tells the family, it sends reminders over WhatsApp and keeps the books while you teach.",
     },
     built: {
-      es: "Más de 3.800 commits. Calendario con Google Calendar, Meet y Zoom; cobros y bonos con Stripe; portal del alumno; página pública con reservas; bot de Telegram; API para móvil; y la infraestructura propia en un VPS de OVH detrás de CloudFront.",
-      en: "Over 3,800 commits. Calendar synced with Google Calendar, Meet and Zoom; payments and lesson packs on Stripe; a student portal; a public booking page; a Telegram bot; a mobile API; and its own infrastructure on an OVH server behind CloudFront.",
+      es: "Más de 4.000 commits. Calendario con Google Calendar, Meet y Zoom; cobros y bonos con Stripe; portal del alumno; página pública con reservas; bot de Telegram; API para móvil; y la infraestructura propia en un VPS de OVH detrás de CloudFront.",
+      en: "Over 4,000 commits. Calendar synced with Google Calendar, Meet and Zoom; payments and lesson packs on Stripe; a student portal; a public booking page; a Telegram bot; a mobile API; and its own infrastructure on an OVH server behind CloudFront.",
     },
     stack: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL 17", "Stripe", "pg-boss", "Docker", "OVH", "CloudFront"],
   },
