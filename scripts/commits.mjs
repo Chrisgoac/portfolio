@@ -12,6 +12,7 @@ const REPOS = {
   doyclase: ["teacher-platform", "doyclase-app", "teacher-mobile-app"].map((r) => `${H}/Desktop/TeacherControlV2/${r}`),
   gestademy: [`${H}/gestademy`, `${H}/gestademy-landing`],
   xtrudecrafts: [`${H}/xtrudecrafts`],
+  colibrishare: [`${H}/colibrishare`],
 };
 const ME = "Christian|chrisgoac|González";
 const FROM = "2026-01-01";

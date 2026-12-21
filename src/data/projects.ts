@@ -84,5 +84,27 @@ export const products: Product[] = [
       en: "The quoting tool that reads the 3D model in the browser and works out the price, Stripe checkout, the workshop's order dashboard, PDF documents and customer emails.",
     },
     stack: ["Next.js", "Three.js", "Firebase", "Stripe", "S3", "Resend", "OVH"],
+  },  {
+    slug: "colibrishare",
+    name: "ColibriShare",
+    href: "https://colibrishare.com",
+    domain: "colibrishare.com",
+    image: "/projects/colibrishare.webp",
+    band: "#0f2a24",
+    alt: {
+      es: "Portada de ColibriShare: un círculo para soltar los archivos y enviarlos directamente, cifrados de extremo a extremo.",
+      en: "ColibriShare homepage: a circle to drop files and send them directly, end-to-end encrypted.",
+    },
+    role: { es: "Fundador. Lo diseño, lo programo y lo opero.", en: "Founder. I design, build and run it." },
+    since: { es: "Desde diciembre de 2026", en: "Since December 2026" },
+    pitch: {
+      es: "Pasa archivos de un dispositivo a otro sin subirlos a ningún sitio y sin crear cuenta. Eliges los archivos, compartes el enlace o el QR, y viajan directos de tu navegador al suyo, cifrados.",
+      en: "Send files from one device to another without uploading them anywhere and without an account. Pick the files, share the link or QR code, and they travel straight from your browser to theirs, encrypted.",
+    },
+    built: {
+      es: "El motor de transferencia en el navegador sobre canales de datos WebRTC, el servidor de señalización que empareja a los dos lados sin ver nunca los archivos, el relevo TURN de Cloudflare cuando no hay conexión directa, y la web en 14 idiomas.",
+      en: "The in-browser transfer engine over WebRTC data channels, the signalling server that pairs both sides without ever seeing the files, Cloudflare TURN relay when there's no direct path, and the site in 14 languages.",
+    },
+    stack: ["Astro", "TypeScript", "WebRTC", "WebSocket", "Node.js", "Cloudflare TURN", "Playwright", "OVH"],
   },
 ];

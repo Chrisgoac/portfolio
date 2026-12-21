@@ -14,6 +14,18 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    slug: "colibrishare-2026",
+    startYear: 2026, startMonth: 12, ongoing: true,
+    title: { es: "Fundador", en: "Founder" },
+    company: "ColibriShare",
+    location: "Barcelona",
+    employment: { es: "Proyecto propio", en: "Own company" },
+    bullets: [
+      { es: "Envío de archivos de navegador a navegador, sin subirlos a ningún servidor y sin cuenta.",
+        en: "Browser-to-browser file sending, with no upload to any server and no account." },
+    ],
+  },
+  {
     slug: "gestademy-2026",
     startYear: 2026, startMonth: 10, ongoing: true,
     title: { es: "Cofundador", en: "Co-founder" },
