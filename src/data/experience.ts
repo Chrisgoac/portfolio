@@ -21,8 +21,8 @@ export const experience: Experience[] = [
     location: "Barcelona",
     employment: { es: "Proyecto propio", en: "Own company" },
     bullets: [
-      { es: "Envío de archivos de navegador a navegador, sin subirlos a ningún servidor y sin cuenta.",
-        en: "Browser-to-browser file sending, with no upload to any server and no account." },
+      { es: "Envío de archivos de un dispositivo a otro, desde el navegador o la app, sin subirlos a ningún servidor y sin cuenta.",
+        en: "Device-to-device file sending, from the browser or the app, with no upload to any server and no account." },
     ],
   },
   {
